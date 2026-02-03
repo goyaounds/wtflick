@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>wtflick.io</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1 id="logo">wtflick<span>.io</span></h1>
+    </header>
+
+    <main>
+      <!-- Landing -->
+      <section id="screen-landing" class="screen active">
+        <p class="tagline">Find your next favourite film</p>
+        <div class="input-group">
+          <input type="text" id="url-input"
+                 placeholder="letterboxd.com/username"
+                 autocomplete="off" spellcheck="false">
+          <button id="go-btn" class="btn btn-primary">Go</button>
+        </div>
+        <p class="hint">Paste your Letterboxd profile URL or username</p>
+      </section>
+
+      <!-- Scanning -->
+      <section id="screen-scanning" class="screen">
+        <div class="scanner">
+          <div class="spinner"></div>
+          <p id="scan-status">Scanning your profile...</p>
+          <p id="scan-detail" class="detail"></p>
+        </div>
+      </section>
+
+      <!-- Ready -->
+      <section id="screen-ready" class="screen">
+        <p id="welcome-msg" class="welcome"></p>
+        <p id="taste-summary" class="detail"></p>
+        <button id="spin-btn" class="btn btn-spin">SPIN</button>
+        <div class="ready-actions">
+          <button id="rescan-btn" class="btn btn-link">Rescan profile</button>
+          <button id="reset-btn" class="btn btn-link">Different user</button>
+        </div>
+      </section>
+
+      <!-- Spinning -->
+      <section id="screen-spinning" class="screen">
+        <div id="slot-machine">
+          <div id="slot-window">
+            <div id="slot-text"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Result -->
+      <section id="screen-result" class="screen">
+        <div id="result-card">
+          <div class="result-header">
+            <h2 id="result-title"></h2>
+            <p id="result-meta" class="meta"></p>
+          </div>
+          <div class="result-body">
+            <div class="result-ratings" id="result-ratings"></div>
+            <p id="result-synopsis" class="synopsis"></p>
+            <p id="result-starring" class="starring"></p>
+            <p id="result-reason" class="reason"></p>
+            <a id="result-link" class="letterboxd-link" target="_blank" rel="noopener">
+              View on Letterboxd &rarr;
+            </a>
+          </div>
+          <div class="result-actions">
+            <button id="spin-again-btn" class="btn btn-primary">Spin again</button>
+            <button id="seen-this-btn" class="btn btn-secondary">I've seen this</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Error toast -->
+      <div id="error-toast" class="error-toast hidden"></div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
